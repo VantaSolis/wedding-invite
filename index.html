@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Scratch to Reveal</title>
+  <!-- Load Moralana font -->
+ <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      display: flex;
+      flex-direction: column; /* stack heading above container */
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #d5ae96;
+      font-family: 'Alex Brush', cursive;
+      font-size: 24px;
+      color: #777777; /* elegant warm brown */
+      margin-bottom: 20px;
+      text-align: center;
+      margin: 0;
+    }
+ h1 {
+  font-family: 'Alex Brush', cursive;
+  font-size: 24px;
+  color: #777777; /* elegant warm brown */
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+
+    #container {
+      position: relative;
+      width: 90vw;
+      max-width: 400px;
+      height: 70vh;
+      max-height: 600px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    #invite {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: url('secret.jpg') no-repeat center/cover;
+      /* Replace with your wedding invite image */
+    }
+    #scratchCanvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      touch-action: none; /* Prevent scrolling while scratching */
+    }
+  </style>
+</head>
+
+
+<body>
+  <!-- Heading ABOVE the scratch card -->
+   <h1 id="pageHeading">Scratch to Reveal</h1>
+
+  <div id="container">
+    <div id="invite"></div>
+    <canvas id="scratchCanvas"></canvas>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('scratchCanvas');
+    const ctx = canvas.getContext('2d');
+
+    const envelopeImg = new Image();
+    envelopeImg.src = 'envelope.jpg'; // your envelope image file
+
+    envelopeImg.onload = () => {
+      canvas.width = canvas.parentElement.offsetWidth;
+      canvas.height = canvas.parentElement.offsetHeight;
+      ctx.drawImage(envelopeImg, 0, 0, canvas.width, canvas.height);
+    };
+
+    window.addEventListener('resize', () => {
+      canvas.width = canvas.parentElement.offsetWidth;
+      canvas.height = canvas.parentElement.offsetHeight;
+      ctx.drawImage(envelopeImg, 0, 0, canvas.width, canvas.height);
+    });
+
+    let isDrawing = false;
+
+    function scratch(x, y) {
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.beginPath();
+      ctx.arc(x, y, 25, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Mouse events
+    canvas.addEventListener('mousedown', () => {
+      isDrawing = true;
+      document.getElementById('pageHeading').style.display = 'none'; // hide heading
+    });
+    canvas.addEventListener('mouseup', () => isDrawing = false);
+    canvas.addEventListener('mousemove', (e) => {
+      if (!isDrawing) return;
+      const rect = canvas.getBoundingClientRect();
+      scratch(e.clientX - rect.left, e.clientY - rect.top);
+    });
+
+    // Touch events for phones
+    canvas.addEventListener('touchstart', () => {
+      isDrawing = true;
+      document.getElementById('pageHeading').style.display = 'none'; // hide heading
+    });
+    canvas.addEventListener('touchend', () => isDrawing = false);
+    canvas.addEventListener('touchmove', (e) => {
+      if (!isDrawing) return;
+      const rect = canvas.getBoundingClientRect();
+      const touch = e.touches[0];
+      scratch(touch.clientX - rect.left, touch.clientY - rect.top);
+    });
+  </script>
+</body>
+</html>
