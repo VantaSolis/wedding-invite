@@ -30,25 +30,24 @@
 }
 
 
-   #container {
+ /* Mobile-first container */
+#container {
   position: relative;
-  width: 95vw;       /* take almost full width on phones */
-  max-width: 350px;  /* cap the width so it doesn’t get too big */
-  height: 60vh;      /* shorter height for mobile */
-  max-height: 500px; /* cap the height */
+  width: 100vw;      /* full width on phones */
+  height: 80vh;      /* taller for mobile */
   box-shadow: 0 4px 10px rgba(0,0,0,0.2);
   border-radius: 12px;
   overflow: hidden;
 }
 
-/* Extra mobile adjustments */
-@media (max-width: 600px) {
-  #container {
-    width: 100vw;     /* full width on small screens */
-    height: 50vh;     /* smaller height for phones */
-    max-width: none;  /* remove desktop cap */
-    max-height: none;
-  }
+/* Optional: shrink heading and body text for small screens */
+h1 {
+  font-size: 20px;
+}
+
+body {
+  font-size: 18px;
+}
 
   h1 {
     font-size: 20px;  /* shrink heading text on phones */
@@ -105,7 +104,8 @@
     });
 
     let isDrawing = false;
-let eraserSize = window.innerWidth < 600 ? 40 : 25; // bigger on phones
+// Larger eraser for mobile
+let eraserSize = 50; // much bigger than before
 
 function scratch(x, y) {
   ctx.globalCompositeOperation = 'destination-out';
@@ -115,17 +115,6 @@ function scratch(x, y) {
 }
 
 
-    // Mouse events
-    canvas.addEventListener('mousedown', () => {
-      isDrawing = true;
-      document.getElementById('pageHeading').style.display = 'none'; // hide heading
-    });
-    canvas.addEventListener('mouseup', () => isDrawing = false);
-    canvas.addEventListener('mousemove', (e) => {
-      if (!isDrawing) return;
-      const rect = canvas.getBoundingClientRect();
-      scratch(e.clientX - rect.left, e.clientY - rect.top);
-    });
 
     // Touch events for phones
     canvas.addEventListener('touchstart', () => {
