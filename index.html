@@ -23,7 +23,7 @@
     }
  h1 {
   font-family: 'Alex Brush', cursive;
-  font-size: 24px;
+  font-size: 50px;
   color: #777777; /* elegant warm brown */
   margin-bottom: 10px;
   text-align: center;
@@ -42,7 +42,7 @@
 
 /* Optional: shrink heading and body text for small screens */
 h1 {
-  font-size: 20px;
+  font-size: 50px;
 }
 
 body {
@@ -50,7 +50,7 @@ body {
 }
 
   h1 {
-    font-size: 20px;  /* shrink heading text on phones */
+    font-size: 50px;  /* shrink heading text on phones */
   }
 
   body {
@@ -105,7 +105,7 @@ body {
 
     let isDrawing = false;
 // Larger eraser for mobile
-let eraserSize = 50; // much bigger than before
+let eraserSize = 100; // much bigger than before
 
 function scratch(x, y) {
   ctx.globalCompositeOperation = 'destination-out';
@@ -113,7 +113,6 @@ function scratch(x, y) {
   ctx.arc(x, y, eraserSize, 0, Math.PI * 2);
   ctx.fill();
 }
-
 
 
     // Touch events for phones
